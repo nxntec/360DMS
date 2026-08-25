@@ -4,10 +4,135 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Services | 360 Degree Media Solutions</title>
-  <meta name="description" content="Production & Broadcast plus Digital, Growth, Creative, Commerce, AI & Automation, Products & SaaS from 360 Degree Media Solutions.">
+  <meta name="description" content="Production & Broadcast, Content Syndication, Web & Software, Digital Marketing & SEO, Mobile & Multi-animation — full-stack media and tech services.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/style.css">
+  <style>
+    /* Services page specific denser layout */
+    .svc-hero-compact { padding: 48px 0 36px; }
+    .svc-hero-compact h1 { font-size: clamp(1.9rem, 3.8vw, 2.7rem); margin-bottom: 10px; }
+    .svc-hero-compact .lead { font-size: 1.05rem; max-width: 560px; }
+
+    .services-page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 8px;
+    }
+    @media (max-width: 960px) {
+      .services-page-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .services-page-grid { grid-template-columns: 1fr; }
+    }
+
+    .svc-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+    .svc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    }
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--grad-brand));
+    }
+    .svc-card .num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+    .svc-card .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 14px;
+      background: rgba(255,45,138,0.08);
+    }
+    .svc-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .svc-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .svc-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .svc-card .tags span {
+      font-size: 11.5px;
+      font-family: var(--mono);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,45,138,0.07);
+      color: var(--pink);
+      font-weight: 500;
+    }
+
+    /* accent colors */
+    .c1 { --card-accent: linear-gradient(90deg,#FF2D8A,#FF8A00); }
+    .c1 .icon { background: rgba(255,45,138,0.12); }
+    .c2 { --card-accent: linear-gradient(90deg,#00D4FF,#8B5CFF); }
+    .c2 .icon { background: rgba(0,212,255,0.12); }
+    .c3 { --card-accent: linear-gradient(90deg,#FF8A00,#FFC53D); }
+    .c3 .icon { background: rgba(255,138,0,0.12); }
+    .c4 { --card-accent: linear-gradient(90deg,#00E5A0,#00D4FF); }
+    .c4 .icon { background: rgba(0,229,160,0.12); }
+    .c5 { --card-accent: linear-gradient(90deg,#E040FB,#8B5CFF); }
+    .c5 .icon { background: rgba(224,64,251,0.12); }
+    .c6 { --card-accent: linear-gradient(90deg,#8B5CFF,#FF2D8A); }
+    .c6 .icon { background: rgba(139,92,255,0.12); }
+    .c7 { --card-accent: linear-gradient(90deg,#FF2D8A,#E040FB); }
+    .c7 .icon { background: rgba(255,45,138,0.1); }
+
+    .extra-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    @media (max-width: 900px) {
+      .extra-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .extra-row { grid-template-columns: 1fr; }
+    }
+    .extra-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+    .extra-card h4 { font-size: 0.98rem; margin-bottom: 6px; }
+    .extra-card p { font-size: 13px; margin: 0; color: var(--text-mid); }
+  </style>
 </head>
 <body>
 
@@ -21,6 +146,7 @@
       <div class="nav-item"><a href="./index.html">Home</a></div>
       <div class="nav-item"><a href="./about.html">About</a></div>
       <div class="nav-item current"><a href="./services.html">Services</a></div>
+      <div class="nav-item"><a href="./snapshot.html">Snapshot</a></div>
       <div class="nav-item"><a href="./contact.html">Contact</a></div>
     </nav>
     <a class="nav-cta" href="./contact.html">Get In Touch →</a>
@@ -28,7 +154,7 @@
   </div>
 </header>
 
-<section class="page-hero">
+<section class="page-hero svc-hero-compact">
   <div class="page-hero-bg"></div>
   <div class="wrap">
     <div class="crumb"><a href="./index.html">HOME</a> / SERVICES</div>
@@ -38,114 +164,132 @@
   </div>
 </section>
 
-<section style="padding-top:20px;">
-  <div class="wrap" style="max-width:900px;">
+<section style="padding: 20px 0 72px;">
+  <div class="wrap">
+    <div class="services-page-grid">
 
-    <div class="svc-detail" id="production">
-      <div class="num">00</div>
-      <div>
+      <article class="svc-card c1" id="production">
+        <div class="num">01</div>
+        <div class="icon">🎬</div>
         <h3>Production & Broadcast</h3>
-        <p>Three decades of trusted work for government and public-sector clients. TV production, documentaries, corporate AVs, commercials, radio/audio and event communication — the foundation that still informs everything we build digitally.</p>
+        <p>TV / OTT / radio shows, corporate AVs, documentaries, commercials and jingles for government and corporate clients.</p>
         <div class="tags">
-          <span>TV & AV Production</span>
+          <span>TV & AV</span>
           <span>Documentaries</span>
-          <span>Event Communication</span>
-          <span>Govt. & Public Sector</span>
+          <span>Commercials</span>
+          <span>OTT / Radio</span>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <div class="svc-detail" id="digital">
-      <div class="num">01</div>
-      <div>
-        <h3>Digital</h3>
-        <p>We design and engineer websites, web applications and e-commerce platforms that look exceptional and perform even better. From brand sites to complex product experiences, every interface is crafted for clarity, speed and conversion.</p>
+      <article class="svc-card c2" id="content">
+        <div class="num">02</div>
+        <div class="icon">📡</div>
+        <h3>Content Syndication</h3>
+        <p>Acquire, package and distribute content to reach new audiences and open additional revenue streams.</p>
+        <div class="tags">
+          <span>Aggregation</span>
+          <span>Syndication</span>
+          <span>Research</span>
+          <span>Distribution</span>
+        </div>
+      </article>
+
+      <article class="svc-card c3" id="digital">
+        <div class="num">03</div>
+        <div class="icon">💻</div>
+        <h3>Web & Software</h3>
+        <p>Bespoke websites, portals, SaaS platforms and reliable hosting with strong uptime and seamless integration.</p>
         <div class="tags">
           <span>Websites</span>
-          <span>Web Apps</span>
-          <span>UI/UX Design</span>
-          <span>E-commerce</span>
+          <span>SaaS</span>
+          <span>Hosting</span>
+          <span>UI/UX</span>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <div class="svc-detail" id="growth">
-      <div class="num">02</div>
-      <div>
-        <h3>Growth</h3>
-        <p>Acquisition systems that compound. SEO foundations, content engines, social strategy and paid media campaigns are planned and optimized as one connected growth machine — always measured against pipeline and revenue.</p>
+      <article class="svc-card c4" id="growth">
+        <div class="num">04</div>
+        <div class="icon">📈</div>
+        <h3>Digital Marketing & SEO</h3>
+        <p>Campaign strategy, performance media, social and search that drive higher traffic and engagement.</p>
         <div class="tags">
           <span>SEO</span>
-          <span>Digital Marketing</span>
-          <span>Social Media</span>
           <span>Paid Ads</span>
+          <span>Social</span>
+          <span>Content</span>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <div class="svc-detail" id="creative">
-      <div class="num">03</div>
-      <div>
-        <h3>Creative</h3>
-        <p>Brand identity, visual systems, graphic design, photography direction and video that make your company feel premium and coherent across every touchpoint — from pitch decks to product launches.</p>
+      <article class="svc-card c5" id="creative">
+        <div class="num">05</div>
+        <div class="icon">🎨</div>
+        <h3>Mobile & Multi-animation</h3>
+        <p>Native apps, 2D/3D animation, VFX and immersive visuals that bring brands to life.</p>
         <div class="tags">
-          <span>Branding</span>
-          <span>Graphic Design</span>
-          <span>Image Production</span>
-          <span>Video</span>
+          <span>Mobile Apps</span>
+          <span>2D / 3D</span>
+          <span>VFX</span>
+          <span>E-Learning</span>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <div class="svc-detail" id="commerce">
-      <div class="num">04</div>
-      <div>
-        <h3>Commerce</h3>
-        <p>Marketplace success on Amazon, Flipkart and beyond. Catalogue optimization, listing strategy, A+ content, advertising and merchant services that improve visibility, conversion and seller metrics.</p>
+      <article class="svc-card c6" id="commerce">
+        <div class="num">06</div>
+        <div class="icon">🛒</div>
+        <h3>Commerce & Merchant</h3>
+        <p>Amazon & Flipkart onboarding, catalogues, listings optimisation and ongoing merchant management.</p>
         <div class="tags">
           <span>Amazon</span>
           <span>Flipkart</span>
           <span>Catalogues</span>
-          <span>Merchant Services</span>
+          <span>Onboarding</span>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <div class="svc-detail" id="ai">
-      <div class="num">05</div>
-      <div>
+      <article class="svc-card c7" id="ai">
+        <div class="num">07</div>
+        <div class="icon">🤖</div>
         <h3>AI & Automation</h3>
-        <p>Practical AI that removes repetitive work. Custom AI agents, intelligent chatbots, WhatsApp automation and end-to-end workflow systems that free your team to focus on high-value decisions.</p>
+        <p>AI agents, intelligent chatbots, WhatsApp automation and workflows that scale operations.</p>
         <div class="tags">
           <span>AI Agents</span>
           <span>Chatbots</span>
           <span>WhatsApp AI</span>
-          <span>Workflow Automation</span>
+          <span>Workflows</span>
         </div>
-      </div>
-    </div>
+      </article>
 
-    <div class="svc-detail" id="saas">
-      <div class="num">06</div>
-      <div>
-        <h3>Products & SaaS</h3>
-        <p>From ready-to-use AI SaaS tools to custom CRM and marketing automation platforms — we build and deploy business software that scales with your operations and gives you a competitive edge.</p>
+      <!-- Extra capabilities as compact cards filling the last slots -->
+      <article class="svc-card" style="--card-accent: linear-gradient(90deg,#8B5CFF,#00D4FF);">
+        <div class="num">+</div>
+        <div class="icon" style="background:rgba(139,92,255,0.12);">📅</div>
+        <h3>Events & Project Mgmt</h3>
+        <p>End-to-end event execution and project delivery for government and corporate programmes.</p>
         <div class="tags">
-          <span>AI SaaS</span>
-          <span>CRM</span>
-          <span>Marketing Automation</span>
-          <span>Business Tools</span>
+          <span>Events</span>
+          <span>Project Delivery</span>
         </div>
-      </div>
-    </div>
+      </article>
 
+      <article class="svc-card" style="--card-accent: linear-gradient(90deg,#FF8A00,#FF2D8A);">
+        <div class="num">+</div>
+        <div class="icon" style="background:rgba(255,138,0,0.12);">📢</div>
+        <h3>PR & Omnichannel</h3>
+        <p>Strategic PR, media relations and integrated offline + online presence for better attribution.</p>
+        <div class="tags">
+          <span>PR</span>
+          <span>Omnichannel</span>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
 <section class="cta-band">
   <div class="wrap">
-    <h2>Not sure which division you need?</h2>
-    <p>Most clients start with a short discovery call. We’ll recommend the right mix for your goals and budget.</p>
+    <h2>Not sure which service you need?</h2>
+    <p>Most clients start with a short discovery call. We’ll recommend the right mix for your goals.</p>
     <a class="btn btn-white" href="./contact.html">Book a Discovery Call →</a>
   </div>
 </section>
@@ -158,7 +302,7 @@
           <img src="./assets/images/logo-icon.png" class="mark-img" alt="">
           360 DEGREE MEDIA
         </a>
-        <p>Full-spectrum digital partner — websites, growth, creative, commerce, AI automation and SaaS products.</p>
+        <p>DAVP & DIPR (HP) empanelled. Production, digital, growth and technology under one roof.</p>
       </div>
       <div>
         <h5>Company</h5>
@@ -168,20 +312,18 @@
       <div>
         <h5>Services</h5>
         <a href="./services.html">All Services</a>
+        <a href="./services.html#production">Production</a>
         <a href="./services.html#digital">Digital</a>
-        <a href="./services.html#ai">AI & Automation</a>
       </div>
       <div>
-        <h5>Divisions</h5>
-        <a href="./services.html#growth">Growth</a>
-        <a href="./services.html#creative">Creative</a>
-        <a href="./services.html#commerce">Commerce</a>
-        <a href="./services.html#saas">Products & SaaS</a>
+        <h5>Connect</h5>
+        <a href="mailto:nandita@360dms.in">nandita@360dms.in</a>
+        <a href="tel:+919910708141">+91 9910 708 141</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 360 DEGREE MEDIA SOLUTIONS PVT. LTD.</span>
-      <span>DIGITAL · GROWTH · CREATIVE · AI</span>
+      <span>PRODUCTION · BROADCAST · DIGITAL</span>
     </div>
   </div>
 </footer>
